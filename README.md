@@ -65,7 +65,19 @@ Set `JYUTRIX_ADMIN_PASSWORD` before deployment.
 
 ## Docs
 
+- `docs/CLIENT_ONBOARDING.md`
+- `docs/INTERN_30_DAY_PLAYBOOK.md`
+- `docs/SALES_KIT.md`
+- `docs/FEATURE_BRANCH_ROADMAP.md`
+- `docs/SAAS_READINESS.md`
 - `docs/ONBOARDING.md`
 - `docs/OPENAI_GUARDRAILS.md`
 - `docs/WHATSAPP.md`
 - `docs/DEPLOYMENT.md`
+
+## Sales Templates
+
+- `sales/clinic_lead_tracker.csv`
+- `sales/client_onboarding_form.md`
+- `sales/faq_collection_sheet.md`
+- `sales/payment_next_step_templates.md`
