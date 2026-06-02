@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jyutrix Clinic Operator</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="login-screen" id="loginScreen">
+      <form class="login-card" id="loginForm">
+        <div class="brand-mark">J</div>
+        <h1>Jyutrix Admin</h1>
+        <p>Enter the admin password to open the operator dashboard.</p>
+        <label>
+          Password
+          <input id="loginPassword" type="password" autocomplete="current-password" value="jyutrix-admin" />
+        </label>
+        <button class="primary-button" type="submit">Unlock dashboard</button>
+        <span id="loginError" class="form-note"></span>
+      </form>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">J</div>
+          <div>
+            <strong>Jyutrix</strong>
+            <span>Clinic AI</span>
+          </div>
+        </div>
+
+        <div class="sidebar-live">
+          <span class="live-dot"></span>
+          <span>38 bots live</span>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+          <button class="nav-item active" type="button" data-view="dashboard">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h5v-5h3v5h5v-9.5"/></svg>
+            </span>
+            Dashboard
+          </button>
+          <button class="nav-item" type="button" data-view="clinics">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 20V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5V20"/><path d="M9 8h.01M12 8h.01M15 8h.01M9 12h.01M12 12h.01M15 12h.01M10 20v-4h4v4"/></svg>
+            </span>
+            Clinics
+          </button>
+          <button class="nav-item" type="button" data-view="appointments">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4.5 9h15"/><path d="M6.5 5h11A2.5 2.5 0 0 1 20 7.5v10A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-10A2.5 2.5 0 0 1 6.5 5Z"/></svg>
+            </span>
+            Appointments
+          </button>
+          <button class="nav-item" type="button" data-view="conversations">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 18.5V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5.5a3 3 0 0 1-3 3H9l-4 3.5Z"/></svg>
+            </span>
+            Conversations
+          </button>
+          <button class="nav-item" type="button" data-view="settings">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19 13.5v-3l-2.1-.5a7 7 0 0 0-.8-1.9l1.1-1.8-2.1-2.1-1.8 1.1a7 7 0 0 0-1.9-.8L10.5 2h-3l-.5 2.1a7 7 0 0 0-1.9.8L3.3 3.8 1.2 5.9l1.1 1.8a7 7 0 0 0-.8 1.9L-.5 10v3l2.1.5a7 7 0 0 0 .8 1.9l-1.1 1.8 2.1 2.1 1.8-1.1a7 7 0 0 0 1.9.8l.5 2.1h3l.5-2.1a7 7 0 0 0 1.9-.8l1.8 1.1 2.1-2.1-1.1-1.8a7 7 0 0 0 .8-1.9L19 13.5Z" transform="translate(2.5 0.5) scale(.82)"/></svg>
+            </span>
+            Settings
+          </button>
+        </nav>
+
+        <div class="launch-card">
+          <strong>Launch readiness</strong>
+          <span>3 clinics can go live once FAQs, slots, and mock tests are complete.</span>
+          <small>72% ready</small>
+        </div>
+
+        <div class="operator">
+          <div class="avatar">S</div>
+          <div>
+            <strong>Srikanth</strong>
+            <span>Founder operator</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>Market-ready admin cockpit</h1>
+            <p>WhatsApp-first onboarding, appointments, conversations, and owner alerts in one quiet premium control room.</p>
+          </div>
+          <div class="top-actions">
+            <span class="live-dot"></span>
+            <span id="botStatus">Loading bots</span>
+            <button class="ghost-button theme-toggle" type="button" id="themeToggle">Light</button>
+            <button class="ghost-button" type="button" id="refreshButton">Refresh</button>
+          </div>
+        </header>
+
+        <section class="view-section active" data-section="dashboard">
+          <section class="metrics" aria-label="Overview metrics">
+            <article class="metric-card pulse-card">
+              <div class="pulse-chart" id="pulseChart" aria-hidden="true">
+                <span></span>
+              </div>
+              <div class="pulse-metrics">
+                <div>
+                  <span>Active clinics</span>
+                  <strong id="metricClinics">0</strong>
+                  <small>+3 this week</small>
+                </div>
+                <div>
+                  <span>Booked demos</span>
+                  <strong id="metricAppointments">0</strong>
+                  <small>7 converted</small>
+                </div>
+                <div>
+                  <span>MRR</span>
+                  <strong id="metricMrr">Rs 0</strong>
+                  <small>+Rs 18K MoM</small>
+                </div>
+              </div>
+            </article>
+            <article class="metric-card">
+              <span>Churn risk</span>
+              <strong id="metricLeads">4.2%</strong>
+              <small>3 clinics need care</small>
+            </article>
+            <article class="metric-card">
+              <span>Mock tests</span>
+              <strong>84%</strong>
+              <small>11 passed today</small>
+            </article>
+          </section>
+
+          <section class="figma-dashboard-grid">
+            <section class="panel dashboard-clinics-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Clinics</h2>
+                </div>
+                <button class="primary-button compact-button" type="button" data-jump="clinics">Onboard clinic</button>
+              </div>
+              <div class="dashboard-clinic-cards" id="dashboardClinicCards"></div>
+            </section>
+
+            <section class="panel dashboard-detail-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Clinic detail</h2>
+                </div>
+                <span class="status-pill">Bot live</span>
+              </div>
+              <div class="dashboard-detail" id="dashboardClinicDetail"></div>
+            </section>
+
+            <section class="panel dashboard-mock-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Mock WhatsApp<br />demo</h2>
+                </div>
+                <span class="quick-label">Quick prompts</span>
+              </div>
+              <div class="dashboard-prompt-row">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="dashboard-chat-preview">
+                <div class="bubble incoming">Appointment kavali</div>
+                <div class="bubble outgoing">Tomorrow 10:30 AM available.<br />Book cheyyala?</div>
+              </div>
+            </section>
+          </section>
+        </section>
+        <section class="view-section" data-section="clinics">
+          <section class="setup-grid" aria-label="Clinic setup">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Onboard clinic</h2>
+                  <p>Create a demo-ready clinic in under two minutes.</p>
+                </div>
+              </div>
+              <form class="setup-form" id="clinicForm">
+                <div class="form-grid">
+                  <label>
+                    Clinic name
+                    <input name="name" value="Madhapur Family Clinic" required />
+                  </label>
+                  <label>
+                    Doctor name
+                    <input name="doctor_name" value="Dr. Priya Kumar" required />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    Owner name
+                    <input name="owner_name" value="Dr. Priya Kumar" required />
+                  </label>
+                  <label>
+                    WhatsApp / phone
+                    <input name="phone" value="+919100009999" required />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    Area
+                    <input name="area" value="Madhapur" required />
+                  </label>
+                  <label>
+                    Consultation fee
+                    <input name="consultation_fee" type="number" value="400" min="0" />
+                  </label>
+                </div>
+                <label>
+                  Address
+                  <input name="address" value="Madhapur Main Road, Hyderabad" />
+                </label>
+                <div class="form-grid">
+                  <label>
+                    Plan
+                    <select name="plan">
+                      <option>Starter</option>
+                      <option selected>Growth</option>
+                      <option>Pro</option>
+                      <option>Trial</option>
+                    </select>
+                  </label>
+                  <label>
+                    Languages
+                    <input name="languages" value="English, Telugu" />
+                  </label>
+                </div>
+                <button class="primary-button" type="submit">Create clinic</button>
+                <p class="form-note" id="clinicFormNote">Starter: Rs 2,999/mo. Growth: Rs 5,999/mo. Pro: Rs 9,999/mo.</p>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Slots and FAQ</h2>
+                  <p>Manual schedule first. FAQ becomes the bot brain.</p>
+                </div>
+              </div>
+              <form class="setup-form compact" id="slotForm">
+                <div class="form-grid">
+                  <label>
+                    Open
+                    <input name="open_time" value="10:00" />
+                  </label>
+                  <label>
+                    Close
+                    <input name="close_time" value="20:00" />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    Break start
+                    <input name="break_start" value="13:00" />
+                  </label>
+                  <label>
+                    Break end
+                    <input name="break_end" value="16:00" />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    Closed days
+                    <input name="closed_days" value="Sunday" />
+                  </label>
+                  <label>
+                    Slot minutes
+                    <input name="slot_duration" type="number" value="15" min="5" max="60" />
+                  </label>
+                </div>
+                <button class="ghost-button wide" type="submit">Update slots</button>
+              </form>
+
+              <form class="setup-form compact border-top" id="faqForm">
+                <label>
+                  FAQ question
+                  <input name="question" value="Do you accept walk-ins?" />
+                </label>
+                <label>
+                  Answer
+                  <textarea name="answer" rows="3">Walk-ins are accepted, but appointments are recommended to reduce waiting time.</textarea>
+                </label>
+                <div class="form-grid">
+                  <label>
+                    Category
+                    <input name="category" value="Appointments" />
+                  </label>
+                  <button class="ghost-button align-end" type="submit">Add FAQ</button>
+                </div>
+              </form>
+              <div class="mini-list" id="faqList"></div>
+            </section>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Clinic pipeline</h2>
+                <p>Manage the first 10 clinics without making owners log in.</p>
+              </div>
+              <button class="text-button" type="button" data-jump="clinics">Add clinic</button>
+            </div>
+            <div class="clinic-table" id="clinicTable"></div>
+          </section>
+
+          <section class="panel" id="clinicDetailPanel">
+            <div class="panel-header">
+              <div>
+                <h2>Clinic detail</h2>
+                <p>Edit profile, doctor, plan, bot status, and review go-live readiness.</p>
+              </div>
+            </div>
+            <div class="detail-grid">
+              <form class="setup-form compact" id="clinicDetailForm">
+                <div class="form-grid">
+                  <label>
+                    Clinic
+                    <input name="name" />
+                  </label>
+                  <label>
+                    Doctor
+                    <input name="doctor_name" />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    Owner
+                    <input name="owner_name" />
+                  </label>
+                  <label>
+                    Phone
+                    <input name="phone" />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    Fee
+                    <input name="consultation_fee" type="number" />
+                  </label>
+                  <label>
+                    Area
+                    <input name="area" />
+                  </label>
+                </div>
+                <label>
+                  Address
+                  <input name="address" />
+                </label>
+                <div class="form-grid">
+                  <label>
+                    Plan
+                    <select name="plan">
+                      <option>Starter</option>
+                      <option>Growth</option>
+                      <option>Pro</option>
+                      <option>Trial</option>
+                      <option>Founding</option>
+                    </select>
+                  </label>
+                  <label>
+                    Bot status
+                    <select name="bot_status">
+                      <option>active</option>
+                      <option>watch</option>
+                      <option>paused</option>
+                    </select>
+                  </label>
+                </div>
+                <button class="ghost-button wide" type="submit">Save clinic detail</button>
+              </form>
+              <div class="checklist" id="onboardingChecklist"></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view-section" data-section="appointments">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Appointment schedule</h2>
+                <p>Manual slots now. Calendar sync after 10 paying clinics.</p>
+              </div>
+            </div>
+            <div class="appointment-list" id="appointmentList"></div>
+          </section>
+        </section>
+
+        <section class="view-section" data-section="conversations">
+          <section class="workspace">
+            <div class="left-stack">
+              <section class="panel mock-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Mock WhatsApp</h2>
+                    <p>Demo patient message -> bot reply -> appointment.</p>
+                  </div>
+                </div>
+
+                <form class="mock-form" id="mockForm">
+                  <label>
+                    Clinic
+                    <select id="clinicSelect" name="clinic_id"></select>
+                  </label>
+                  <div class="form-grid">
+                    <label>
+                      Patient
+                      <input id="patientName" name="patient_name" value="Ramesh" />
+                    </label>
+                    <label>
+                      Phone
+                      <input id="patientPhone" name="patient_phone" value="+919876543210" />
+                    </label>
+                  </div>
+                <label>
+                  Patient message
+                  <textarea id="messageInput" name="message" rows="4">Appointment kavali tomorrow fever undi</textarea>
+                </label>
+                <div class="quick-flows" aria-label="Quick demo flows">
+                  <button type="button" data-message="fees entha">Ask fees</button>
+                  <button type="button" data-message="Doctor eppudu available">Ask doctor timing</button>
+                  <button type="button" data-message="Appointment kavali tomorrow fever undi">Book appointment</button>
+                  <button type="button" data-message="cancel my appointment">Cancel appointment</button>
+                  <button type="button" data-message="urgent chest pain emergency">Emergency message</button>
+                  <button type="button" data-message="clinic location ekkada">Location question</button>
+                </div>
+                <button class="primary-button" type="submit">Run demo conversation</button>
+              </form>
+
+                <div class="phone-frame" aria-live="polite">
+                  <div class="phone-top">
+                    <strong>WhatsApp Demo</strong>
+                    <span id="selectedClinicLabel">Clinic</span>
+                  </div>
+                  <div class="chat-stream" id="chatStream">
+                    <div class="bubble incoming">Appointment kavali tomorrow fever undi</div>
+                    <div class="bubble outgoing">Choose a clinic and run the demo.</div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <aside class="right-stack">
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Recent conversations</h2>
+                    <p>Handled, alerted, or needing follow-up.</p>
+                  </div>
+                </div>
+                <div class="conversation-list" id="conversationList"></div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2>Owner alerts</h2>
+                    <p>Preview what the clinic owner receives.</p>
+                  </div>
+                </div>
+                <div class="owner-phone">
+                  <div class="phone-top">
+                    <strong>Owner Alert Preview</strong>
+                    <span>Doctor WhatsApp</span>
+                  </div>
+                  <div class="owner-alert-card" id="ownerAlertPreview">
+                    Run a demo conversation to preview the owner alert.
+                  </div>
+                </div>
+                <div class="alert-list" id="alertList"></div>
+              </section>
+            </aside>
+          </section>
+        </section>
+
+        <section class="view-section" data-section="settings">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>MVP settings</h2>
+                <p>Demo-mode configuration for your first clinic pilots.</p>
+              </div>
+            </div>
+            <div class="settings-grid">
+              <article class="setting-card">
+                <strong>Admin login</strong>
+                <span>Server-issued session token is enabled for MVP demos.</span>
+                <div class="settings-actions">
+                  <button class="ghost-button" type="button" id="logoutButton">Logout</button>
+                </div>
+              </article>
+              <article class="setting-card">
+                <strong>Password</strong>
+                <span>Change the local admin password before deployment.</span>
+                <form class="inline-settings-form" id="passwordForm">
+                  <input name="current_password" type="password" placeholder="Current password" />
+                  <input name="new_password" type="password" placeholder="New password" />
+                  <button class="ghost-button" type="submit">Change password</button>
+                </form>
+                <span id="passwordNote" class="form-note"></span>
+              </article>
+              <article class="setting-card">
+                <strong>Channel</strong>
+                <span>WhatsApp only. Website chat stays out of MVP.</span>
+              </article>
+              <article class="setting-card">
+                <strong>Languages</strong>
+                <span>English + Telugu. Hindi comes later.</span>
+              </article>
+              <article class="setting-card">
+                <strong>Pricing</strong>
+                <span>Starter Rs 2,999, Growth Rs 5,999, Pro Rs 9,999.</span>
+              </article>
+              <article class="setting-card">
+                <strong>Integrations</strong>
+                <span id="integrationStatus">Checking integration status...</span>
+              </article>
+              <article class="setting-card">
+                <strong>Deployment</strong>
+                <span>Render/Railway/Fly-ready scaffolds are included. Use Postgres before production.</span>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

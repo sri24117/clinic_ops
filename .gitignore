@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+backend/jyutrix_demo.db
+output/
+.env
+.venv/
+node_modules/
